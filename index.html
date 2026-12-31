@@ -102,21 +102,48 @@ body.compact .grid .tag{padding:5px}body.compact .grid .tag small,body.compact .
 .batch{display:flex;gap:10px;margin-bottom:14px;border-bottom:2px dashed var(--line);padding-bottom:12px}.batch.batch img{width:84px;height:112px;object-fit:cover;cursor:auto}.batch div{flex:1;min-width:0;display:grid;gap:6px}.batch input,.batch select{width:100%}
 .total{margin:0 0 8px}.total b{font:700 1.6rem Oswald,sans-serif;color:var(--stitch)}.n{margin-left:6px;opacity:.7}
 .look{margin:12px 0;display:grid;gap:8px}.fit{display:flex;justify-content:center;gap:8px}.fit figure{margin:0;flex:0 1 150px;min-width:0;text-align:center}.fit.sm figure{flex-basis:96px}.fit img{width:100%;aspect-ratio:1;object-fit:contain;background:#fffaf0;border:1.5px solid var(--line);border-radius:4px}.fit figcaption{font-size:.8rem}
+:root:root{--text:#f6f1e4;--headtext:#f6f1e4;--tag:#cfae79;--sel:#111a29;--seltext:#fff;--on:#261d12;--onbg:var(--stitch)}
+:root:root[data-look=black]{--bg:#141414;--denim:#000;--card:#ece9e2;--sel:#000;--tag:#c9c2b4}
+:root:root[data-look=cream]{--bg:#efe7d3;--denim:#ddcda8;--card:#fffaf0;--stitch:#8f4a10;--on:#fff;--text:#2b2013;--headtext:#2b2013;--sel:#2b2013}
+:root:root[data-look=pink]{--bg:#a8336a;--denim:#6e1f47;--card:#fff0f6;--ink:#3a0f26;--line:#6e1f47;--dim:#6e3553;--stitch:#ffc2dc;--on:#3a0f26;--hi:#a8336a;--tag:#f4bdd2;--sel:#3a0f26}
+:root:root[data-look=forest]{--bg:#2e4a36;--denim:#1b2f22;--sel:#12211a}
+main{color:var(--text)}header h1,header nav button:not(.tag){color:var(--headtext)}header h1{justify-content:center}header{justify-content:center}
+.btn.main,button.on:not(.tag){color:var(--on);border-color:var(--on);outline-color:var(--on)}.fab{color:var(--on);border-color:var(--on);outline-color:var(--on)}
+.tag{background-color:var(--tag)}.panel input,.panel select,#view .panel input{background:#fffdf6;color:var(--ink)}#undo{background:var(--sel)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;padding:0}
+.seg button:not(.tag){flex-direction:column;gap:0;height:58px;padding:4px 2px;font-size:.72rem;letter-spacing:0;outline:1.5px dashed var(--line);outline-offset:-5px}
+.seg .n{margin:0;font:700 1.1rem Oswald,sans-serif}
+.seg button.on:not(.tag){background:var(--sel);color:var(--seltext);border-color:var(--stitch);outline-color:var(--stitch)}
+.panel .bar{flex-wrap:wrap}.bar input[type=search]{flex:1 1 0;min-width:0}
+.ib,button.ib:not(.tag){position:relative;flex:0 0 46px;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;border:4px solid #b88a35;outline:0;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);background:#fffdf6}
+button.ib.on:not(.tag){background:var(--onbg);color:var(--on);border-color:#b88a35;outline:0}
+.ib select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.ib:focus-within{outline:3px solid var(--hi)}
+.themes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.themes button:not(.tag){flex:1 1 90px}.themes i{width:20px;height:20px;border-radius:50%;border:1.5px solid #0006}
+.fab{display:flex;align-items:center;justify-content:center;padding:0;min-height:58px}button.fab:not(.tag){border-radius:50%;background:var(--stitch);color:var(--on);border:2px solid var(--on)}
+@media(min-width:700px){.fab{bottom:24px}}
+#addmenu{position:fixed;right:14px;bottom:calc(136px + env(safe-area-inset-bottom,0px));z-index:8;display:grid;gap:8px}#addmenu[hidden]{display:none}#addmenu .btn{box-shadow:0 4px 12px #0007;cursor:pointer}
+@media(min-width:700px){#addmenu{bottom:92px}}#foot[hidden]{display:none}
+.tagpanel{position:relative;background:radial-gradient(#0000000f 1px,transparent 1.5px) 0 0/6px 6px,var(--tag);padding:46px 12px 12px;margin-top:12px;border-radius:0;box-shadow:none;clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%,0 20px)}
+.tagpanel::before{content:"";position:absolute;top:13px;left:calc(50% - 13px);width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid #b88a35}
+.tagpanel::after{content:"";position:absolute;top:0;left:calc(50% - 1px);width:2px;height:27px;background:#fff}
+.tagpanel .bar input[type=search]{flex:1 1 100%}.sortl{flex:0 0 auto}.tagpanel button[data-o=filters]{flex:1}
+header{padding:14px 16px}header nav{padding-bottom:0}.seg button:not(.tag) span{font-size:.66rem}
+@media(max-width:699px){header nav{padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
 <main>
 <header><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="56" height="56" aria-hidden="true" style="vertical-align:middle;margin-right:12px;border-radius:22.37%"><rect width="512" height="512" fill="#263a57"/><rect x="32" y="32" width="448" height="448" rx="84" fill="none" stroke="#e6a844" stroke-width="7" stroke-dasharray="20 14"/><g transform="rotate(8 256 270)"><path d="M256 120C200 50 300 30 320 70" fill="none" stroke="#f6f1e4" stroke-width="9" stroke-linecap="round"/><path d="M190 96H322L382 160V420Q382 440 362 440H150Q130 440 130 420V160Z" fill="#cfae79"/><circle cx="256" cy="136" r="23" fill="#263a57" stroke="#b88a35" stroke-width="12"/><path d="M256 262V248C292 236 284 196 256 200Q236 203 236 222M256 262L170 326Q156 340 176 340H336Q356 340 342 326Z" fill="none" stroke="#261d12" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 388H340" stroke="#8f3f08" stroke-width="10" stroke-dasharray="22 14"/></g></svg>Hang Tag</h1>
-<div class="row">
-<label class="btn main">Take a photo<input type="file" accept="image/*" capture="environment" hidden></label>
-<label class="btn">Upload photos<input type="file" accept="image/*" multiple hidden></label>
-</div>
 <nav></nav></header>
 <div id="view"></div>
 <p id="msg" role="status"></p>
-<div class="row"><button data-o="backup">Full backup</button><label class="btn">Restore a backup<input id="restore" type="file" accept=".json,application/json" hidden></label></div>
+<div class="row" id="foot" hidden><button data-o="backup">Full backup</button><label class="btn">Restore a backup<input id="restore" type="file" accept=".json,application/json" hidden></label></div>
 </main>
-<label class="fab" aria-label="Take a photo"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3zM12 9.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><input type="file" accept="image/*" capture="environment" hidden></label>
+<div id="addmenu" hidden>
+<label class="btn main">Take a photo<input type="file" accept="image/*" capture="environment" hidden></label>
+<label class="btn">Upload photos<input type="file" accept="image/*" multiple hidden></label>
+</div>
+<button class="fab" aria-label="Add clothes" aria-expanded="false"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3zM12 9.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></button>
 <div id="undo" role="status" hidden><span></span><button>Undo</button></div>
 <dialog></dialog>
 <script>
@@ -420,13 +447,20 @@ function paint(s){
  }
  s.style.display='none';s.after(box);s.addEventListener('change',mark);mark();
 }
+const THEMES=[['denim','Denim','#263a57','#e6a844'],['black','Black','#111111','#e6a844'],['cream','Cream','#efe7d3','#8f4a10'],['pink','Pink','#a8336a','#ffc2dc'],['forest','Forest','#2e4a36','#cfae79']];
+let look_='denim',pal='colours';
+try{look_=localStorage.getItem('look')||'denim'}catch(e){}
+document.documentElement.dataset.look=look_;
 function render(){
  draw();
+ document.body.classList.toggle('compact',compact);
+ $('#foot').hidden=tab!='Settings';
+ if(tab=='Palettes')view.insertAdjacentHTML('afterbegin',`<div class="themes">${[['colours','Colours'],['wish','Wishlist']].map(([k,n])=>`<button data-pal="${k}" class="${pal==k?'on':''}">${n}</button>`).join('')}</div>`);
  const f=$('#fc');if(f)paint(f);
 }
 let more=false;
 document.addEventListener('toggle',e=>{if(e.target.matches('#view details'))more=e.target.open},true);
-const ICON={Closet:'M12 8V7a2 2 0 1 0-2-2M12 8l-9 7q-1 2 1 2h16q2 0 1-2z',Outfits:'M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3q-4 4-8 0z',Pack:'M4 8h16v12H4zM9 8V4h6v4M9 8v12M15 8v12',Palettes:'M12 3a9 9 0 1 0 0 18c3 0 0-4 3-5s6 1 6-4-4-9-9-9zM7 11h.01M9 7h.01M14 7h.01',Missing:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v8M8 12h8',Wishlist:'M12 20S3 14 3 8.500C3 4 9 3 12 7c3-4 9-3 9 1.500C21 14 12 20 12 20z'};
+const ICON={Closet:'M12 8V7a2 2 0 1 0-2-2M12 8l-9 7q-1 2 1 2h16q2 0 1-2z',Outfits:'M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3q-4 4-8 0z',Pack:'M4 8h16v12H4zM9 8V4h6v4M9 8v12M15 8v12',Palettes:'M12 3a9 9 0 1 0 0 18c3 0 0-4 3-5s6 1 6-4-4-9-9-9zM7 11h.01M9 7h.01M14 7h.01',Missing:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v8M8 12h8',Settings:'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4',Wishlist:'M12 20S3 14 3 8.500C3 4 9 3 12 7c3-4 9-3 9 1.500C21 14 12 20 12 20z'};
 let compact=false;
 try{compact=!!localStorage.getItem('compact')}catch(e){}
 function preview(){
@@ -437,14 +471,16 @@ function preview(){
 }
 function draw(){
  document.body.classList.toggle('compact',compact);
- $('nav').innerHTML=['Closet','Outfits','Pack','Palettes','Missing','Wishlist'].map(t=>`<button data-t="${t}" class="${t==tab?'on':''}" aria-label="${t}" title="${t}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[t]}"/></svg><span>${t}</span></button>`).join('');
+ $('nav').innerHTML=['Closet','Outfits','Pack','Palettes','Missing','Settings'].map(t=>`<button data-t="${t}" class="${t==tab?'on':''}" aria-label="${t}" title="${t}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[t]}"/></svg><span>${t}</span></button>`).join('');
  if(tab=='Closet'){
   const tags=[...new Set(items.flatMap(i=>i.tags))];
-  view.innerHTML=!items.length?'<p>Your rail is empty. Photograph one piece at a time, filling the middle of the frame, on a plain background.</p>':
-  `${items.some(i=>i.dirty)?`<div class="bar"><button data-o="laundry">Laundry done (${items.filter(i=>i.dirty).length})</button></div>`:''}<div class="total"><b>${items.length}</b> piece${items.length==1?'':'s'} in your closet${items.some(i=>i.dirty)?`, ${items.filter(i=>i.dirty).length} in the wash`:''}</div><div class="seg">${['',...CATS].map(k=>`<button data-k="${k}" class="${fk==k?'on':''}">${k?KIND[k]:'All'} <b class="n">${items.filter(i=>!k||i.cat==k).length}</b></button>`).join('')}</div><div class="panel"><div class="bar"><input id="q" type="search" placeholder="Search name, tag or colour" aria-label="Search" value="${esc(qs)}"><label>Sort <select id="so">${opts(['Kind','Brand','Colour','Weather','Newest'],so)}</select></label><button data-o="size" aria-pressed="${compact}">${compact?'Larger view':'Compact view'}</button></div><details ${more?'open':''}><summary>Filters and tools${fb||fc||ft||fs?' (filtering)':''}</summary><div class="bar"><select id="fb" aria-label="Brand">${opts(brandList(),fb,'All brands')}</select><select id="ft" aria-label="Tag">${opts(tags,ft,'All tags')}</select>${fk=='accessory'?`<select id="fs" aria-label="Accessory type">${opts(SUBS,fs,'All accessories')}</select>`:''}</div><select id="fc" aria-label="Colour">${opts(Object.keys(C),fc,'All colours')}</select><div class="bar"><button data-o="br">${items.some(i=>!i.brandOk)?`Confirm brands (${items.filter(i=>!i.brandOk).length})`:'Brand logos'}</button>${downloads?'<button data-o="xc">Export closet</button>':''}</div></details></div>`+grouped(items.filter(i=>hit(i)&&(!fb||i.brand==fb)&&(!fk||i.cat==fk)&&(fk!='accessory'||!fs||i.sub==fs)&&(!fc||i.colors.includes(fc))&&(!ft||i.tags.includes(ft))));
+  view.innerHTML=!items.length?'<p>Your rail is empty. Tap the camera button and photograph one piece at a time, filling the middle of the frame, on a plain background.</p>':
+  `${items.some(i=>i.dirty)?`<div class="bar"><button data-o="laundry">Laundry done (${items.filter(i=>i.dirty).length})</button></div>`:''}<div class="total"><b>${items.length}</b> piece${items.length==1?'':'s'} in your closet${items.some(i=>i.dirty)?`, ${items.filter(i=>i.dirty).length} in the wash`:''}</div><div class="seg">${['',...CATS].map(k=>`<button data-k="${k}" class="${fk==k?'on':''}"><span>${k=='layer'?'Layers':k?KIND[k]:'All'}</span><b class="n">${items.filter(i=>!k||i.cat==k).length}</b></button>`).join('')}</div><div class="panel tagpanel"><div class="bar"><input id="q" type="search" placeholder="Search name, tag or colour" aria-label="Search" value="${esc(qs)}"><label class="sortl">Sort <select id="so" aria-label="Sort by">${opts(['Kind','Brand','Colour','Weather','Newest'],so)}</select></label><button data-o="filters" class="${fb||fc||ft||fs?'on':''}" aria-expanded="${more}">Filters and tools ${more?'▴':'▾'}</button></div><div ${more?'':'hidden'}><div class="bar"><select id="fb" aria-label="Brand">${opts(brandList(),fb,'All brands')}</select><select id="ft" aria-label="Tag">${opts(tags,ft,'All tags')}</select>${fk=='accessory'?`<select id="fs" aria-label="Accessory type">${opts(SUBS,fs,'All accessories')}</select>`:''}</div><select id="fc" aria-label="Colour">${opts(Object.keys(C),fc,'All colours')}</select><div class="bar"><button data-o="br">${items.some(i=>!i.brandOk)?`Confirm brands (${items.filter(i=>!i.brandOk).length})`:'Brand logos'}</button>${downloads?'<button data-o="xc">Export closet</button>':''}</div></div></div>`+grouped(items.filter(i=>hit(i)&&(!fb||i.brand==fb)&&(!fk||i.cat==fk)&&(fk!='accessory'||!fs||i.sub==fs)&&(!fc||i.colors.includes(fc))&&(!ft||i.tags.includes(ft))));
  }else if(tab=='Pack'){
   view.innerHTML=`<div class="row"><label>Days <input id="days" type="number" min="1" max="30" value="${days}"></label><select id="wx" aria-label="Weather"><option value="">Any weather</option><option value="warm" ${wx=='warm'?'selected':''}>Warm weather</option><option value="cold" ${wx=='cold'?'selected':''}>Cold weather</option></select><button data-o="pack" class="on">Make packing list</button></div>`+(packed.length?'<p>'+packed.map(i=>`<label><input type="checkbox" data-p="${i.id}" ${ticked.has(i.id)?'checked':''}> ${dot(i.colors[0])}${esc(i.name||i.sub||i.cat)}</label>`).join('')+'</p>':'<p>Choose your days and weather. Clothes in the wash are left out.</p>');
- }else if(tab=='Wishlist'){
+ }else if(tab=='Settings'){
+  view.innerHTML=`<h2>Theme</h2><div class="themes">${THEMES.map(([id,name,a,b])=>`<button data-look="${id}" class="${look_==id?'on':''}" aria-pressed="${look_==id}"><i style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></i>${name}</button>`).join('')}</div><h2>Closet view</h2><div class="themes"><button data-o="large" class="${compact?'':'on'}">Large</button><button data-o="small" class="${compact?'on':''}">Compact</button></div><h2>Backup</h2>`;
+ }else if(tab=='Palettes'&&pal=='wish'){
   const list=outfits.filter(o=>o.wish);
   view.innerHTML=`<div class="row"><input id="wt" placeholder="Something you want" aria-label="Wishlist item"><button data-o="add">Add</button>${downloads&&list.length?'<button data-o="xw">Export wishlist</button>':''}</div>`+(list.length?list.map(o=>`<p>${o.color?dot(o.color):''}<b>${esc(o.wish)}</b> <button data-rm="${o.id}">Remove</button></p>`).join(''):'<p>Nothing on your wishlist yet.</p>');
  }else if(tab=='Outfits'){
@@ -509,9 +545,11 @@ function edit(it){
  };
  $('#del').onclick=()=>{dlg.close();trash(it)};
 }
+function addMenu(open){$('#addmenu').hidden=!open;$('.fab').setAttribute('aria-expanded',open)}
+document.addEventListener('click',e=>{if(!e.target.closest('.fab'))addMenu(false)});
 document.body.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.t)tab=b.dataset.t;else if(b.dataset.k!==undefined){fk=b.dataset.k;fs=''}else if(b.dataset.c)pick=b.dataset.c;else if(b.dataset.l){const id=Number(b.dataset.l);locks.has(id)?locks.delete(id):locks.add(id)}else if(b.dataset.o=='shuffle'){say('');shuffle()}else if(b.dataset.o=='keep')return keep();else if(b.dataset.o=='br')return brands();else if(b.dataset.o=='laundry'){items.filter(i=>i.dirty).forEach(i=>{i.dirty=false;save(i)})}else if(b.dataset.b)return block(Number(b.dataset.b));else if(b.dataset.o=='size'){compact=!compact;try{localStorage.setItem('compact',compact?'1':'')}catch(x){}}else if(b.dataset.o=='pack')pack();else if(b.dataset.o=='backup')return backup();else if(b.dataset.o=='add')return wish($('#wt').value.trim());else if(b.dataset.w)return wish(`${pick} ${b.dataset.w}`,pick);else if(b.dataset.o=='xc')return exportCloset();else if(b.dataset.o=='xw')return give('wishlist.txt',outfits.filter(o=>o.wish).map(o=>'- '+o.wish).join('\n'));else if(b.dataset.rm)return drop(b.dataset.rm);else if(b.dataset.id)return show(items.find(i=>i.id==b.dataset.id));else return;
+ if(b.dataset.t)tab=b.dataset.t;else if(b.dataset.k!==undefined){fk=b.dataset.k;fs=''}else if(b.dataset.c)pick=b.dataset.c;else if(b.dataset.l){const id=Number(b.dataset.l);locks.has(id)?locks.delete(id):locks.add(id)}else if(b.dataset.o=='shuffle'){say('');shuffle()}else if(b.dataset.o=='keep')return keep();else if(b.dataset.o=='br')return brands();else if(b.dataset.o=='laundry'){items.filter(i=>i.dirty).forEach(i=>{i.dirty=false;save(i)})}else if(b.dataset.b)return block(Number(b.dataset.b));else if(b.classList.contains('fab'))return addMenu($('#addmenu').hidden);else if(b.dataset.look){look_=b.dataset.look;document.documentElement.dataset.look=look_;try{localStorage.setItem('look',look_)}catch(x){}}else if(b.dataset.pal)pal=b.dataset.pal;else if(b.dataset.o=='filters')more=!more;else if(b.dataset.o=='large'||b.dataset.o=='small'){compact=b.dataset.o=='small';try{localStorage.setItem('compact',compact?'1':'')}catch(x){}}else if(b.dataset.o=='pack')pack();else if(b.dataset.o=='backup')return backup();else if(b.dataset.o=='add')return wish($('#wt').value.trim());else if(b.dataset.w)return wish(`${pick} ${b.dataset.w}`,pick);else if(b.dataset.o=='xc')return exportCloset();else if(b.dataset.o=='xw')return give('wishlist.txt',outfits.filter(o=>o.wish).map(o=>'- '+o.wish).join('\n'));else if(b.dataset.rm)return drop(b.dataset.rm);else if(b.dataset.id)return show(items.find(i=>i.id==b.dataset.id));else return;
  render();
 });
 view.oninput=e=>{if(e.target.id!='q')return;qs=e.target.value;const p=e.target.selectionStart;render();const q=$('#q');q.focus();try{q.setSelectionRange(p,p)}catch(x){}};
